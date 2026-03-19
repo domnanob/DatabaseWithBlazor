@@ -1,0 +1,90 @@
+﻿@page "/series"
+@rendermode InteractiveServer
+
+@inject DatabaseWithBlazor.Services.ISeriesService SeriesService
+
+<h3>Series</h3>
+
+@if (_series_filtered == null)
+{
+    <span class="placeholder col-6"></span>
+    <span class="placeholder w-75"></span>
+    <span class="placeholder" style="width: 25%;"></span>
+} else
+{
+<div class="input-group">
+    <span class="input-group-text" id="visible-addon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+    </span>
+    <input type="text" class="form-control" placeholder="Search" @oninput="(e) => Filter(e)">
+ 
+</div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Title</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in _series_filtered)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td>
+                        <button @onclick="() => DeleteSeries(item.Id)" class="btn btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button class="btn btn-outline-info" @onclick="CreateDummySeries">Create</button>
+}
+
+
+@code {
+    private List<Models.Series> _series;
+    private List<Models.Series> _series_filtered;
+    protected override async Task OnInitializedAsync()
+    {
+        _series = await SeriesService.GetAll();
+        _series_filtered = _series.ToList();
+    }
+
+    public async Task Filter(ChangeEventArgs e)
+    {
+        try
+        {
+            _series_filtered = _series.Where(x => x.Title.ToLower().Contains(e.Value.ToString().ToLower())).ToList();
+        }
+        catch (Exception)
+        {
+
+            Thread.Sleep(1000);
+            await Filter(e);
+        }
+
+    }
+    public async void CreateDummySeries()
+    {
+        await SeriesService.Create(new Models.Series()
+        {
+            Title = "Dummy Series",
+        });
+
+        _series = await SeriesService.GetAll();
+        _series_filtered = _series.ToList();
+        StateHasChanged();
+    }
+    public async void DeleteSeries(int id)
+    {
+        await SeriesService.Delete(id);
+        _series = await SeriesService.GetAll();
+        _series_filtered = _series.ToList();
+        StateHasChanged();
+    }
+}
