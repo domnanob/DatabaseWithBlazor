@@ -1,0 +1,28 @@
+﻿@page "/series/create/"
+@rendermode InteractiveServer
+@inject NavigationManager navigation
+@inject DatabaseWithBlazor.Services.ISeriesService SeriesService
+
+<h3>Create</h3>
+
+<div class="mb-3">
+    <label for="formGroupExampleInput2" class="form-label">Title</label>
+    <input @bind-value="SelectedSeries.Title" type="text" class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder">
+</div>
+
+<button class="btn btn-outline-info" @onclick="CreateSeries">Create</button>
+
+@code {
+    private Models.Series SelectedSeries { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+
+    }
+    private async void CreateSeries()
+    {
+        await SeriesService.Create(SelectedSeries);
+        StateHasChanged();
+        navigation.NavigateTo("/series");
+    }
+}

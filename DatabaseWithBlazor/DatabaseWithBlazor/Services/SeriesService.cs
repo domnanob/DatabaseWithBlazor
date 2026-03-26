@@ -28,5 +28,10 @@ namespace DatabaseWithBlazor.Services
             _context.series.Remove(s);
             await _context.SaveChangesAsync();
         }
+        public async Task Update(Series series, int id) { 
+            Series s = _context.series.Single(y => y.Id == id);
+            s.Title = series.Title;
+            await _context.SaveChangesAsync();
+        }
     }
 }

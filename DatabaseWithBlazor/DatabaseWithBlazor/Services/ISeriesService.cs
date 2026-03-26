@@ -8,5 +8,6 @@ namespace DatabaseWithBlazor.Services
         Task<Series> Get(int id);
         Task Create(Series series);
         Task Delete(int id);
+        Task Update(Series series, int id);
     }
 }

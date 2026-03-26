@@ -1,7 +1,9 @@
 using DatabaseWithBlazor.Components;
+using DatabaseWithBlazor.Controllers;
 using DatabaseWithBlazor.Models;
 using DatabaseWithBlazor.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DatabaseWithBlazor
 {
@@ -20,6 +22,8 @@ namespace DatabaseWithBlazor
 
             builder.Services.AddScoped<ISeriesService, SeriesService>();
 
+            builder.Services.AddControllers();
+
             var app = builder.Build();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -37,6 +41,8 @@ namespace DatabaseWithBlazor
 
             app.UseStaticFiles();
             app.UseAntiforgery();
+
+            app.MapControllers();
 
             app.MapRazorComponents<App>()
                 .AddInteractiveServerRenderMode()

@@ -37,6 +37,7 @@
                     <td>@item.Title</td>
                     <td>
                         <button @onclick="() => DeleteSeries(item.Id)" class="btn btn-outline-danger">Delete</button>
+                        <a href="/series/update/@item.Id" class="btn btn-outline-info">Edit</a>
                     </td>
                 </tr>
             }
